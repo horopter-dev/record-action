@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.5](https://github.com/horopter-dev/record-action/compare/v0.1.4...v0.1.5) (2026-12-16)
+
+
+### Bug Fixes
+
+* run horo v0.14.4 ([#34](https://github.com/horopter-dev/record-action/issues/34)) ([5fbf975](https://github.com/horopter-dev/record-action/commit/5fbf975c1961a9f1b9bd9f3cd7cd7ca9f6066e66))
+
 ## [0.1.4](https://github.com/horopter-dev/record-action/compare/v0.1.3...v0.1.4) (2026-11-12)
 
 
