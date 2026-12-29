@@ -29,11 +29,11 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          install_args: prek shellcheck shfmt
+          install_args: prek shellcheck shfmt github:jdx/arbitre
       - run: prek run --all-files --show-diff-on-failure --color=always
         env:
-          # jactionlint's online rules, which replace zizmor's online audits.
-          JACTIONLINT_ONLINE: 1
+          # arbitre's online rules, which replace zizmor's online audits.
+          ARBITRE_ONLINE: 1
           GITHUB_TOKEN: ${{ github.token }}
 
   unit:
