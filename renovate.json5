@@ -1,0 +1,41 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+
+  // Two bots update this repository, each owning different pins. Dependabot keeps the
+  // workflows' action SHAs and the pre-commit hooks (.github/dependabot.yaml). Renovate owns
+  // mise.toml and mise.lock. The runner image moves by hand. Renovate runs from
+  // horopter-dev/infrastructure's workflow, whose cron is the only schedule; do not add a
+  // `schedule` here.
+  extends: ["config:recommended"],
+  enabledManagers: ["mise"],
+
+  // Policy shared by every horopter-dev repository Renovate updates; keep the copies alike.
+  semanticCommits: "enabled",
+  dependencyDashboard: true,
+  // The same cooldown as Dependabot's. Vulnerability fixes skip it.
+  minimumReleaseAge: "7 days",
+  // A release with no timestamp is proposed without the cooldown instead of never.
+  minimumReleaseAgeBehaviour: "timestamp-optional",
+  // The default hourly limit throttles a bot that runs continuously; a cron run is one hour.
+  prHourlyLimit: 0,
+  prConcurrentLimit: 10,
+  osvVulnerabilityAlerts: true,
+  vulnerabilityAlerts: {
+    semanticCommitType: "fix",
+    labels: ["security"],
+  },
+
+  packageRules: [
+    {
+      // Majors wait longer: they are the ones that get emergency-patched.
+      matchUpdateTypes: ["major"],
+      minimumReleaseAge: "14 days",
+    },
+    {
+      // mise.toml's pins sit on adjacent lines, so two pull requests for it conflict as soon
+      // as one merges, and the other waits for the next run to rebase it.
+      matchManagers: ["mise"],
+      groupName: "mise tools",
+    },
+  ],
+}
